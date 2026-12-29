@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import os
 import sqlite3
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Literal
 
@@ -11,8 +11,8 @@ from platformdirs import user_data_dir
 from oneslot.models import (
     MAX_QUEUE_SIZE,
     VALID_OUTPUT_TARGETS,
-    DoDItem,
     DoDIncompleteError,
+    DoDItem,
     ImmutableTaskError,
     QueueFullError,
     SlotOccupiedError,
@@ -31,7 +31,7 @@ def default_db_path() -> Path:
 
 
 def _utc_now_iso() -> str:
-    return datetime.now(timezone.utc).isoformat()
+    return datetime.now(UTC).isoformat()
 
 
 def _local_now_display() -> str:
@@ -113,9 +113,7 @@ class OneSlotRepository:
             "UPDATE meta SET value = CAST(CAST(value AS INTEGER) + 1 AS TEXT) WHERE key = 'revision'"
         )
 
-    def _hydrate_tasks(
-        self, conn: sqlite3.Connection, rows: list[sqlite3.Row]
-    ) -> list[Task]:
+    def _hydrate_tasks(self, conn: sqlite3.Connection, rows: list[sqlite3.Row]) -> list[Task]:
         if not rows:
             return []
         task_ids = [int(r["id"]) for r in rows]
@@ -209,16 +207,12 @@ class OneSlotRepository:
 
     def get_revision(self) -> int:
         with self._connect() as conn:
-            row = conn.execute(
-                "SELECT value FROM meta WHERE key = 'revision'"
-            ).fetchone()
+            row = conn.execute("SELECT value FROM meta WHERE key = 'revision'").fetchone()
             return int(row["value"]) if row else 0
 
     def get_focus(self) -> Task | None:
         with self._connect() as conn:
-            row = conn.execute(
-                "SELECT * FROM tasks WHERE status = 'focus' LIMIT 1"
-            ).fetchone()
+            row = conn.execute("SELECT * FROM tasks WHERE status = 'focus' LIMIT 1").fetchone()
             if row is None:
                 return None
             return self._hydrate_tasks(conn, [row])[0]
@@ -286,11 +280,7 @@ class OneSlotRepository:
 
     def list_closed_today(self, today_prefix: str | None = None) -> list[Task]:
         prefix = today_prefix or _today_prefix()
-        return [
-            t
-            for t in self.list_history()
-            if (t.closed_at or "").startswith(prefix)
-        ]
+        return [t for t in self.list_history() if (t.closed_at or "").startswith(prefix)]
 
     # ===== Write APIs =====
 
@@ -313,9 +303,7 @@ class OneSlotRepository:
 
         with self._connect() as conn:
             has_focus = (
-                conn.execute(
-                    "SELECT 1 FROM tasks WHERE status = 'focus' LIMIT 1"
-                ).fetchone()
+                conn.execute("SELECT 1 FROM tasks WHERE status = 'focus' LIMIT 1").fetchone()
                 is not None
             )
 
@@ -425,9 +413,7 @@ class OneSlotRepository:
             self._bump_revision(conn)
             return self._get_task_in_conn(conn, task_id)
 
-    def reorder_queue(
-        self, task_id: int, direction: Literal["up", "down"]
-    ) -> list[Task]:
+    def reorder_queue(self, task_id: int, direction: Literal["up", "down"]) -> list[Task]:
         if direction not in ("up", "down"):
             raise ValidationError("direction must be 'up' or 'down'.")
 
@@ -442,9 +428,7 @@ class OneSlotRepository:
             ).fetchall()
             ids = [int(r["id"]) for r in rows]
             if task_id not in ids:
-                raise TaskNotFoundError(
-                    f"Task #{task_id} is not in UP NEXT."
-                )
+                raise TaskNotFoundError(f"Task #{task_id} is not in UP NEXT.")
 
             idx = ids.index(task_id)
             target_idx = idx - 1 if direction == "up" else idx + 1
@@ -470,9 +454,7 @@ class OneSlotRepository:
         now_iso = _utc_now_iso()
         with self._connect() as conn:
             has_focus = (
-                conn.execute(
-                    "SELECT 1 FROM tasks WHERE status = 'focus' LIMIT 1"
-                ).fetchone()
+                conn.execute("SELECT 1 FROM tasks WHERE status = 'focus' LIMIT 1").fetchone()
                 is not None
             )
             if has_focus:
@@ -513,9 +495,7 @@ class OneSlotRepository:
                     (now_iso, now_iso, target_id),
                 )
             except sqlite3.IntegrityError as exc:
-                raise SlotOccupiedError(
-                    "Focus slot is already occupied."
-                ) from exc
+                raise SlotOccupiedError("Focus slot is already occupied.") from exc
 
             self._normalize_queue_positions(conn)
             self._bump_revision(conn)
@@ -524,9 +504,7 @@ class OneSlotRepository:
     def set_dod_done(self, dod_id: int, done: bool) -> Task:
         now_iso = _utc_now_iso()
         with self._connect() as conn:
-            row = conn.execute(
-                "SELECT task_id FROM dods WHERE id = ?", (dod_id,)
-            ).fetchone()
+            row = conn.execute("SELECT task_id FROM dods WHERE id = ?", (dod_id,)).fetchone()
             if row is None:
                 raise TaskNotFoundError(f"DoD #{dod_id} not found.")
             task_id = int(row["task_id"])
@@ -565,12 +543,10 @@ class OneSlotRepository:
             return self._get_task_in_conn(conn, task_id)
 
     def toggle_timer(self, running: bool | None = None) -> Task:
-        now = datetime.now(timezone.utc)
+        now = datetime.now(UTC)
         now_iso = now.isoformat()
         with self._connect() as conn:
-            row = conn.execute(
-                "SELECT * FROM tasks WHERE status = 'focus' LIMIT 1"
-            ).fetchone()
+            row = conn.execute("SELECT * FROM tasks WHERE status = 'focus' LIMIT 1").fetchone()
             if row is None:
                 raise TaskNotFoundError("No active task in the focus slot.")
             task = self._hydrate_tasks(conn, [row])[0]
@@ -605,14 +581,12 @@ class OneSlotRepository:
         memo: str = "",
         output_target: str | None = None,
     ) -> Task:
-        now = datetime.now(timezone.utc)
+        now = datetime.now(UTC)
         now_iso = now.isoformat()
         closed_at = _local_now_display()
 
         with self._connect() as conn:
-            row = conn.execute(
-                "SELECT * FROM tasks WHERE status = 'focus' LIMIT 1"
-            ).fetchone()
+            row = conn.execute("SELECT * FROM tasks WHERE status = 'focus' LIMIT 1").fetchone()
             if row is None:
                 raise TaskNotFoundError("No active task in the focus slot.")
             task = self._hydrate_tasks(conn, [row])[0]
@@ -662,7 +636,7 @@ class OneSlotRepository:
         if not clean_reason:
             raise ValidationError("Drop reason is required.")
 
-        now = datetime.now(timezone.utc)
+        now = datetime.now(UTC)
         now_iso = now.isoformat()
         closed_at = _local_now_display()
 

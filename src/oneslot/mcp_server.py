@@ -130,9 +130,7 @@ def create_mcp_server(repo: OneSlotRepository | None = None) -> MCPServer:
         return {"task": task.to_dict()}
 
     @mcp.tool(description="Move a queued task up or down in UP NEXT priority order.")
-    def reorder_queue(
-        task_id: int, direction: Literal["up", "down"]
-    ) -> dict[str, Any]:
+    def reorder_queue(task_id: int, direction: Literal["up", "down"]) -> dict[str, Any]:
         queue = _run_tool(repository.reorder_queue, task_id, direction)
         return {
             "count": len(queue),

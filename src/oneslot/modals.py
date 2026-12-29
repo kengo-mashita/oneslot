@@ -1,7 +1,9 @@
 from __future__ import annotations
 
+from typing import ClassVar
+
 from textual.app import ComposeResult
-from textual.binding import Binding
+from textual.binding import Binding, BindingType
 from textual.containers import Horizontal, Vertical, VerticalScroll
 from textual.screen import ModalScreen
 from textual.widgets import Button, Checkbox, Input, Label, Select, Static, TextArea
@@ -12,7 +14,7 @@ from oneslot.models import OUTPUT_DESTINATIONS, Task, format_stopwatch
 class AddTaskModal(ModalScreen[dict | None]):
     """Modal dialog for adding a new learning task with Output Target & DoD."""
 
-    BINDINGS = [
+    BINDINGS: ClassVar[list[BindingType]] = [
         Binding("escape", "cancel", "Cancel"),
     ]
 
@@ -23,7 +25,7 @@ class AddTaskModal(ModalScreen[dict | None]):
 
     def compose(self) -> ComposeResult:
         with Vertical(id="modal-dialog", classes="modal-card"):
-            yield Static("＋ New Task", classes="modal-title")
+            yield Static("+ New Task", classes="modal-title")
             with VerticalScroll(classes="modal-body"):
                 yield Label("Title *", classes="field-label")
                 yield Input(
@@ -131,7 +133,7 @@ class AddTaskModal(ModalScreen[dict | None]):
 class EditTaskModal(ModalScreen[dict | None]):
     """Modal dialog for editing an active (focus) or queued task."""
 
-    BINDINGS = [
+    BINDINGS: ClassVar[list[BindingType]] = [
         Binding("escape", "cancel", "Cancel"),
     ]
 
@@ -143,9 +145,7 @@ class EditTaskModal(ModalScreen[dict | None]):
         scope_label = "NOW FOCUSING" if self.slot_task.status == "focus" else "UP NEXT"
         valid_values = {v for _, v in OUTPUT_DESTINATIONS}
         initial_target = (
-            self.slot_task.output_target
-            if self.slot_task.output_target in valid_values
-            else "Blog"
+            self.slot_task.output_target if self.slot_task.output_target in valid_values else "Blog"
         )
         dod_initial_text = "\n".join(item.text for item in self.slot_task.dods)
 
@@ -236,7 +236,7 @@ class EditTaskModal(ModalScreen[dict | None]):
 class CompleteTaskModal(ModalScreen[dict | None]):
     """Modal dialog for completing the active slot task and recording output/memo."""
 
-    BINDINGS = [
+    BINDINGS: ClassVar[list[BindingType]] = [
         Binding("escape", "cancel", "Cancel"),
     ]
 
@@ -320,7 +320,7 @@ class CompleteTaskModal(ModalScreen[dict | None]):
 class DropTaskModal(ModalScreen[str | None]):
     """Modal dialog for dropping (withdrawing) a focus or queued task into History."""
 
-    BINDINGS = [
+    BINDINGS: ClassVar[list[BindingType]] = [
         Binding("escape", "cancel", "Cancel"),
     ]
 
@@ -370,9 +370,7 @@ class DropTaskModal(ModalScreen[str | None]):
         if event.button.id == "btn-drop-confirm":
             reason = self.query_one("#input-drop-reason", Input).value.strip()
             if not reason:
-                self.query_one("#modal-error", Static).update(
-                    "Please enter a drop reason."
-                )
+                self.query_one("#modal-error", Static).update("Please enter a drop reason.")
                 self.query_one("#input-drop-reason", Input).focus()
                 return
             self.dismiss(reason)

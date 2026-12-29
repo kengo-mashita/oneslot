@@ -3,7 +3,14 @@ from __future__ import annotations
 from pathlib import Path
 
 import pytest
-from textual.widgets import DataTable, Input, ListView, Select, SelectionList, TabbedContent, TextArea
+from textual.widgets import (
+    DataTable,
+    Input,
+    Select,
+    SelectionList,
+    TabbedContent,
+    TextArea,
+)
 
 from oneslot.app import OneSlotApp
 from oneslot.modals import AddTaskModal, CompleteTaskModal, EditTaskModal

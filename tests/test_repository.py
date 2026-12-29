@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import pytest
@@ -144,7 +144,7 @@ def test_stopwatch_persists_across_timer_toggle(tmp_path: Path) -> None:
     assert focus.is_timer_running is True
 
     # Simulate timer started 120 seconds ago
-    past_iso = (datetime.now(timezone.utc) - timedelta(seconds=120)).isoformat()
+    past_iso = (datetime.now(UTC) - timedelta(seconds=120)).isoformat()
     with repo._connect() as conn:
         conn.execute(
             "UPDATE tasks SET timer_started_at = ? WHERE id = ?",

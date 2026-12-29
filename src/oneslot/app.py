@@ -1,9 +1,10 @@
 from __future__ import annotations
 
 from datetime import datetime
+from typing import ClassVar
 
 from textual.app import App, ComposeResult
-from textual.binding import Binding
+from textual.binding import Binding, BindingType
 from textual.containers import Horizontal, Vertical, VerticalScroll
 from textual.widgets import (
     Button,
@@ -63,7 +64,7 @@ class OneSlotApp(App[None]):
     TITLE = "OneSlot"
     SUB_TITLE = "Single-Focus Learning Workspace"
 
-    BINDINGS = [
+    BINDINGS: ClassVar[list[BindingType]] = [
         Binding("1", "switch_tab('tab-focus')", "Focus"),
         Binding("2", "switch_tab('tab-history')", "History"),
         Binding("a", "add_task", "Add"),
@@ -158,7 +159,7 @@ class OneSlotApp(App[None]):
                             )
                             with Horizontal(id="empty-slot-actions"):
                                 yield Button(
-                                    "＋ New Task (a)",
+                                    "+ New Task (a)",
                                     id="btn-empty-add",
                                     variant="primary",
                                 )
@@ -180,7 +181,7 @@ class OneSlotApp(App[None]):
                             )
                             with Horizontal(id="queue-footer-actions"):
                                 yield Button(
-                                    "＋ Add (a)",
+                                    "+ Add (a)",
                                     id="btn-queue-add",
                                     variant="default",
                                 )
@@ -235,9 +236,7 @@ class OneSlotApp(App[None]):
                             allow_blank=False,
                             id="history-filter-status",
                         )
-                        output_options = [("All Outputs", ALL_FILTER)] + list(
-                            OUTPUT_DESTINATIONS
-                        )
+                        output_options = [("All Outputs", ALL_FILTER), *OUTPUT_DESTINATIONS]
                         yield Select(
                             output_options,
                             value=ALL_FILTER,
@@ -460,17 +459,24 @@ class OneSlotApp(App[None]):
                 badge = "[#EA4335]✕[/#EA4335]"
                 suffix = f"[#EA4335]Dropped[/#EA4335] [dim]({time_part})[/dim]"
             lines.append(
-                f"{badge} [bold]{t.title}[/bold]\n"
-                f"   [#4285F4]{t.output_target}[/#4285F4] {suffix}"
+                f"{badge} [bold]{t.title}[/bold]\n   [#4285F4]{t.output_target}[/#4285F4] {suffix}"
             )
         content.update("\n\n".join(lines))
 
     def _refresh_history(self) -> None:
         keyword = self.query_one("#history-search", Input).value.strip()
         status_val = self.query_one("#history-filter-status", Select).value
-        selected_status = None if (status_val is Select.NULL or str(status_val) == ALL_FILTER) else str(status_val)
+        selected_status = (
+            None
+            if (status_val is Select.NULL or str(status_val) == ALL_FILTER)
+            else str(status_val)
+        )
         output_val = self.query_one("#history-filter-output", Select).value
-        selected_output = None if (output_val is Select.NULL or str(output_val) == ALL_FILTER) else str(output_val)
+        selected_output = (
+            None
+            if (output_val is Select.NULL or str(output_val) == ALL_FILTER)
+            else str(output_val)
+        )
 
         filtered = self.repo.list_history(
             keyword=keyword,
@@ -562,9 +568,7 @@ class OneSlotApp(App[None]):
 
     # ===== Widget events =====
 
-    def on_selection_list_selected_changed(
-        self, event: SelectionList.SelectedChanged
-    ) -> None:
+    def on_selection_list_selected_changed(self, event: SelectionList.SelectedChanged) -> None:
         if self._suppress_dod_events or event.selection_list.id != "dod-list":
             return
         task = self._focus_cache
@@ -624,9 +628,7 @@ class OneSlotApp(App[None]):
         if event.select.id in ("history-filter-output", "history-filter-status"):
             self._refresh_history()
 
-    def on_data_table_row_highlighted(
-        self, event: DataTable.RowHighlighted
-    ) -> None:
+    def on_data_table_row_highlighted(self, event: DataTable.RowHighlighted) -> None:
         if event.data_table.id != "history-table":
             return
         if 0 <= event.cursor_row < len(self._filtered_history):
@@ -742,9 +744,7 @@ class OneSlotApp(App[None]):
                 self.notify(str(exc), severity="error")
                 return
 
-            self._refresh_all(
-                keep_queue_task_id=created.id if created.status == "queued" else None
-            )
+            self._refresh_all(keep_queue_task_id=created.id if created.status == "queued" else None)
             if created.status == "focus":
                 self.notify(f"Started focusing: {created.title}", title="Now Focusing")
             else:

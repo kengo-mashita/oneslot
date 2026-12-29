@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Any, Literal
 
 MAX_QUEUE_SIZE = 3
@@ -100,10 +100,10 @@ class Task:
         total = max(0, self.elapsed_seconds)
         if not self.timer_started_at:
             return total
-        current_time = now or datetime.now(timezone.utc)
+        current_time = now or datetime.now(UTC)
         started = datetime.fromisoformat(self.timer_started_at)
         if started.tzinfo is None:
-            started = started.replace(tzinfo=timezone.utc)
+            started = started.replace(tzinfo=UTC)
         delta = int((current_time - started).total_seconds())
         return total + max(0, delta)
 
