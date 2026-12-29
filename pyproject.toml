@@ -3,6 +3,8 @@ name = "oneslot"
 version = "1.0.0"
 description = "Strict single-focus learning TODO TUI & MCP server for software engineering study."
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [
     { name = "kengo-mashita", email = "56785259+kengo-mashita@users.noreply.github.com" }
 ]
