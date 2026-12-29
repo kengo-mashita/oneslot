@@ -1,6 +1,19 @@
 # OneSlot
 
+[![CI](https://github.com/kengo-mashita/oneslot/actions/workflows/ci.yml/badge.svg)](https://github.com/kengo-mashita/oneslot/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Python 3.14+](https://img.shields.io/badge/python-3.14%2B-3776AB.svg)](https://www.python.org/)
+
 Strict single-focus learning TODO TUI & MCP server for software engineering study.
+
+![OneSlot TUI (Google Dark Theme)](docs/screenshot-dark.svg)
+
+<details>
+<summary>Preview: Google Light Theme (toggle with <code>m</code>)</summary>
+
+![OneSlot TUI (Google Light Theme)](docs/screenshot-light.svg)
+
+</details>
 
 ## Core Rules
 - **One Focus Slot**: Only 1 task can be active at a time (enforced at the SQLite level).
