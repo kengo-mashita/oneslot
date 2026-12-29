@@ -1,0 +1,53 @@
+# OneSlot
+
+Strict single-focus learning TODO TUI & MCP server for software engineering study.
+
+## Core Rules
+- **One Focus Slot**: Only 1 task can be active at a time (enforced at the SQLite level).
+- **UP NEXT Cap (3/3)**: Maximum 3 queued tasks. To add more when full, finish the active slot or drop a queued task.
+- **Definition of Done (DoD)**: Every task requires concrete DoD items; all DoDs must be checked before completing.
+- **Output Target**: Every learning task specifies `Blog`, `GitHub`, or `Local`.
+- **Immutable History**: Completed (`done`) and withdrawn (`dropped`) tasks are permanently read-only across both TUI and MCP.
+
+## Usage
+
+```powershell
+# Launch TUI (starts with an empty database on first run)
+uv run oneslot
+
+# Launch TUI and seed sample tasks if the database is empty
+uv run oneslot --seed
+
+# Show resolved SQLite database path
+uv run oneslot db-path
+
+# Launch MCP server (stdio transport)
+uv run oneslot mcp
+```
+
+> Override database location via `--db <path>` or the `ONESLOT_DB_PATH` environment variable.
+
+## Keybindings
+- `1` / `2`: Switch between **Focus** and **History**
+- `a`: Add task
+- `e`: Edit active or queued task (disabled on History)
+- `t`: Start / pause stopwatch
+- `c`: Complete active task (requires all DoDs checked)
+- `d`: Drop active or queued task (requires reason, moves to History)
+- `s`: Start selected UP NEXT task (when slot is empty)
+- `Shift+Up` / `Shift+Down` (or `K` / `J`): Reorder UP NEXT queue
+- `m`: Toggle Google Dark / Google Light theme
+- `q`: Quit
+
+## MCP Client Configuration Example
+
+```json
+{
+  "mcpServers": {
+    "oneslot": {
+      "command": "uv",
+      "args": ["run", "--directory", "c:/workspaces/oneslot", "oneslot", "mcp"]
+    }
+  }
+}
+```

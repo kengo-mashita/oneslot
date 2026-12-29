@@ -1,0 +1,520 @@
+/* Google Material Design 3 inspired TUI styling */
+
+Screen {
+    background: $background;
+    color: $foreground;
+}
+
+/* ===== Google App Bar ===== */
+
+#app-bar {
+    height: 3;
+    background: $surface;
+    border-bottom: solid $outline-subtle;
+    padding: 1 2;
+    align: left middle;
+}
+
+#brand-mark {
+    width: auto;
+    text-style: bold;
+    margin-right: 2;
+}
+
+#brand-sub {
+    width: 1fr;
+    color: $text-muted;
+}
+
+#topbar-right {
+    width: auto;
+    color: $text-secondary;
+    content-align: right middle;
+}
+
+/* ===== Material Tabs ===== */
+
+TabbedContent {
+    height: 1fr;
+}
+
+Tabs {
+    background: $surface;
+    padding: 0 2;
+}
+
+Tab {
+    color: $text-muted;
+    padding: 0 2;
+}
+
+Tab.-active {
+    color: $primary;
+    text-style: bold;
+}
+
+Underline > .underline--bar {
+    color: $primary;
+    background: $outline-subtle;
+}
+
+ContentSwitcher {
+    height: 1fr;
+}
+
+TabPane {
+    padding: 1 2;
+    height: 1fr;
+}
+
+Footer {
+    background: $surface;
+    color: $text-secondary;
+    border-top: solid $outline-subtle;
+}
+
+/* ===== Material Flat / Tonal Buttons ===== */
+
+Button {
+    border: none;
+    height: 1;
+    min-width: 12;
+    padding: 0 2;
+    background: $btn-tonal-bg;
+    color: $btn-tonal-fg;
+    text-style: bold;
+}
+
+Button:hover {
+    tint: $foreground 10%;
+}
+
+Button:focus {
+    text-style: bold underline;
+}
+
+Button.-primary {
+    background: $btn-filled-bg;
+    color: $btn-filled-fg;
+}
+
+Button.-success {
+    background: $btn-success-bg;
+    color: $btn-success-fg;
+}
+
+Button.-error {
+    background: $btn-error-bg;
+    color: $btn-error-fg;
+}
+
+Button:disabled {
+    opacity: 0.4;
+}
+
+/* ===== Focus Tab ===== */
+
+#focus-root {
+    height: 1fr;
+}
+
+#slot-card {
+    border: round $primary;
+    background: $panel;
+    padding: 1 2;
+    margin: 0 0 1 0;
+    height: auto;
+    max-height: 62%;
+}
+
+#slot-card.slot-empty {
+    border: dashed $outline;
+    background: $surface;
+}
+
+#slot-card.slot-ready {
+    border: round $success;
+}
+
+#slot-header {
+    height: auto;
+    align: left middle;
+    margin-bottom: 1;
+}
+
+#slot-badge {
+    width: auto;
+    background: $chip-primary-bg;
+    color: $chip-primary-fg;
+    text-style: bold;
+    padding: 0 1;
+    margin-right: 1;
+}
+
+#slot-output-badge {
+    width: auto;
+    background: $chip-output-bg;
+    color: $chip-output-fg;
+    text-style: bold;
+    padding: 0 1;
+    margin-right: 1;
+}
+
+#slot-timer {
+    width: 1fr;
+    content-align: right middle;
+    text-style: bold;
+    color: $warning;
+}
+
+#slot-timer.running {
+    color: $success;
+}
+
+#slot-title {
+    text-style: bold;
+    color: $foreground;
+    margin-bottom: 1;
+}
+
+#slot-url {
+    color: $text-muted;
+    margin-bottom: 1;
+}
+
+#dod-header {
+    height: auto;
+    align: left middle;
+}
+
+#dod-label {
+    width: auto;
+    color: $primary;
+    text-style: bold;
+    margin-right: 2;
+}
+
+#dod-progress {
+    width: 1fr;
+}
+
+Bar > .bar--bar {
+    color: $primary;
+    background: $outline-subtle;
+}
+
+Bar > .bar--complete {
+    color: $success;
+}
+
+#dod-list {
+    height: auto;
+    max-height: 8;
+    margin: 1 0;
+    border: round $outline-subtle;
+    background: $surface;
+}
+
+#dod-list:focus {
+    border: round $primary;
+}
+
+#slot-actions {
+    height: auto;
+    align: left middle;
+    margin-top: 0;
+}
+
+#slot-actions Button {
+    margin-right: 1;
+}
+
+#empty-slot-box {
+    padding: 1 0;
+    height: auto;
+}
+
+#empty-slot-title {
+    text-style: bold;
+    color: $foreground;
+    margin-bottom: 1;
+}
+
+#empty-slot-hint {
+    color: $text-muted;
+    margin-bottom: 1;
+}
+
+#empty-slot-actions {
+    height: auto;
+}
+
+#empty-slot-actions Button {
+    margin-right: 1;
+}
+
+/* Bottom Split: UP NEXT & CLOSED TODAY */
+
+#focus-bottom {
+    height: 1fr;
+}
+
+#queue-panel {
+    width: 3fr;
+    border: round $outline-subtle;
+    background: $surface;
+    padding: 1 2;
+    margin-right: 1;
+    height: 1fr;
+}
+
+#today-panel {
+    width: 2fr;
+    border: round $outline-subtle;
+    background: $surface;
+    padding: 1 2;
+    height: 1fr;
+}
+
+.section-header {
+    height: auto;
+    align: left middle;
+    padding: 0 0 1 0;
+}
+
+.section-title {
+    width: 1fr;
+    color: $foreground;
+    text-style: bold;
+}
+
+.section-meta {
+    width: auto;
+    color: $text-muted;
+}
+
+#queue-list {
+    height: 1fr;
+    background: $background;
+    border: round $outline-subtle;
+}
+
+#queue-list:focus {
+    border: round $primary;
+}
+
+#queue-list > ListItem {
+    padding: 0 1;
+    height: auto;
+}
+
+#queue-empty {
+    color: $text-muted;
+    padding: 1;
+}
+
+#queue-footer-actions {
+    height: auto;
+    padding-top: 1;
+}
+
+#queue-footer-actions Button {
+    margin-right: 1;
+    min-width: 6;
+}
+
+#btn-queue-up, #btn-queue-down {
+    min-width: 5;
+    padding: 0 1;
+}
+
+#today-done-scroll {
+    height: 1fr;
+}
+
+#today-done-content {
+    padding: 0 1;
+}
+
+/* ===== History Tab ===== */
+
+#history-root {
+    height: 1fr;
+}
+
+#history-toolbar {
+    height: auto;
+    align: left middle;
+    margin-bottom: 1;
+}
+
+#history-search {
+    width: 2fr;
+    margin-right: 1;
+    background: $input-bg;
+    border: round $outline;
+}
+
+#history-search:focus {
+    border: round $primary;
+}
+
+#history-filter-status {
+    width: 20;
+    margin-right: 1;
+}
+
+#history-filter-output {
+    width: 24;
+    margin-right: 1;
+}
+
+#history-stats {
+    width: auto;
+    content-align: right middle;
+    color: $primary;
+    text-style: bold;
+    padding: 0 1;
+}
+
+#history-split {
+    height: 1fr;
+}
+
+#history-table-panel {
+    width: 3fr;
+    border: round $outline-subtle;
+    background: $surface;
+    margin-right: 1;
+    height: 1fr;
+}
+
+#history-table {
+    height: 1fr;
+    background: $surface;
+}
+
+#history-detail-panel {
+    width: 2fr;
+    border: round $outline-subtle;
+    background: $panel;
+    padding: 1 2;
+    height: 1fr;
+}
+
+#history-detail-title {
+    color: $primary;
+    text-style: bold;
+    margin-bottom: 1;
+}
+
+#history-detail-scroll {
+    height: 1fr;
+}
+
+/* ===== Material Dialogs (Modals) ===== */
+
+AddTaskModal, EditTaskModal, CompleteTaskModal, DropTaskModal {
+    align: center middle;
+    background: rgba(0, 0, 0, 0.55);
+}
+
+.modal-card {
+    width: 78;
+    max-width: 94%;
+    height: 86%;
+    max-height: 36;
+    border: round $primary;
+    background: $panel;
+    padding: 1 2;
+}
+
+#modal-dialog-small {
+    width: 70;
+    height: auto;
+    max-height: 24;
+}
+
+.modal-title {
+    text-style: bold;
+    color: $primary;
+    margin-bottom: 1;
+}
+
+.modal-title-danger {
+    text-style: bold;
+    color: $error;
+    margin-bottom: 1;
+}
+
+.modal-body {
+    height: 1fr;
+}
+
+#modal-dialog-small .modal-body {
+    height: auto;
+}
+
+.field-label {
+    margin-top: 1;
+    color: $text-secondary;
+    text-style: bold;
+}
+
+.field-hint {
+    color: $text-muted;
+    margin-top: 0;
+}
+
+.field-notice {
+    background: $notice-bg;
+    color: $notice-fg;
+    padding: 0 1;
+    margin-top: 1;
+}
+
+.modal-error {
+    color: $error;
+    text-style: bold;
+    margin-top: 1;
+}
+
+.complete-summary {
+    background: $surface;
+    border: round $outline-subtle;
+    padding: 0 1;
+    margin-bottom: 1;
+}
+
+Input, TextArea {
+    background: $input-bg;
+    border: round $outline;
+}
+
+Input:focus, TextArea:focus {
+    border: round $primary;
+}
+
+Select > SelectCurrent {
+    background: $input-bg;
+    border: round $outline;
+}
+
+Select:focus > SelectCurrent {
+    border: round $primary;
+}
+
+#textarea-dod, #textarea-edit-dod, #textarea-complete-memo {
+    height: 5;
+    margin-top: 0;
+}
+
+.modal-actions {
+    height: auto;
+    align: right middle;
+    margin-top: 1;
+}
+
+.modal-actions Button {
+    margin-left: 1;
+}
