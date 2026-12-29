@@ -113,7 +113,7 @@ class OneSlotApp(App[None]):
                             with Horizontal(id="slot-header"):
                                 yield Static("★ NOW FOCUSING", id="slot-badge")
                                 yield Static("Output: Blog", id="slot-output-badge")
-                                yield Static("⏱ 00:00:00  [PAUSED]", id="slot-timer")
+                                yield Static("⏱ 00:00:00  • PAUSED", id="slot-timer")
                             yield Static("", id="slot-title")
                             yield Static("", id="slot-url")
                             with Horizontal(id="dod-header"):
@@ -181,12 +181,12 @@ class OneSlotApp(App[None]):
                             )
                             with Horizontal(id="queue-footer-actions"):
                                 yield Button(
-                                    "+ Add (a)",
+                                    "+ Add",
                                     id="btn-queue-add",
                                     variant="default",
                                 )
                                 yield Button(
-                                    "▶ Focus (s)",
+                                    "▶ Focus",
                                     id="btn-queue-start",
                                     variant="primary",
                                 )
@@ -201,12 +201,12 @@ class OneSlotApp(App[None]):
                                     variant="default",
                                 )
                                 yield Button(
-                                    "✎ Edit (e)",
+                                    "✎ Edit",
                                     id="btn-queue-edit",
                                     variant="default",
                                 )
                                 yield Button(
-                                    "✕ Drop (d)",
+                                    "✕ Drop",
                                     id="btn-queue-drop",
                                     variant="error",
                                 )
@@ -364,7 +364,7 @@ class OneSlotApp(App[None]):
         running = task.is_timer_running
         elapsed = task.current_elapsed_seconds()
         status_text = "RUNNING" if running else "PAUSED"
-        timer_label.update(f"⏱ {format_stopwatch(elapsed)}  [{status_text}]")
+        timer_label.update(f"⏱ {format_stopwatch(elapsed)}  • {status_text}")
         timer_label.set_class(running, "running")
         if running:
             timer_btn.label = "⏸ Pause (t)"
