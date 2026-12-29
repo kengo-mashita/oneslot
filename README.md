@@ -1,5 +1,7 @@
 # OneSlot
 
+English | [日本語](README.ja.md)
+
 [![CI](https://github.com/kengo-mashita/oneslot/actions/workflows/ci.yml/badge.svg)](https://github.com/kengo-mashita/oneslot/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.14+](https://img.shields.io/badge/python-3.14%2B-3776AB.svg)](https://www.python.org/)
@@ -64,3 +66,8 @@ uv run oneslot mcp
   }
 }
 ```
+
+### MCP Capabilities
+- **Tools (12)**: `get_status`, `get_focus`, `list_queue`, `add_task`, `update_task`, `reorder_queue`, `start_task`, `check_dod`, `toggle_timer`, `complete_focus`, `drop_task`, `search_history`
+- **Resources (2)**: `oneslot://current`, `oneslot://history/recent`
+- **Prompts (3)**: `plan_task`, `verify_dod`, `draft_output`
