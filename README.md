@@ -6,12 +6,12 @@
 
 Strict single-focus learning TODO TUI & MCP server for software engineering study.
 
-![OneSlot TUI (Google Dark Theme)](docs/screenshot-dark.svg)
+![OneSlot TUI (Google Dark Theme)](docs/screenshot-dark.png)
 
 <details>
 <summary>Preview: Google Light Theme (toggle with <code>m</code>)</summary>
 
-![OneSlot TUI (Google Light Theme)](docs/screenshot-light.svg)
+![OneSlot TUI (Google Light Theme)](docs/screenshot-light.png)
 
 </details>
 
